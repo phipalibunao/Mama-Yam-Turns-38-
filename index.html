@@ -54,13 +54,16 @@ header p{font-size:.9rem;margin-bottom:20px;opacity:.8;}
 .hidden{display:none;}
 .hint{margin-top:10px;font-size:.8rem;}
 
-/* CONFETTI */
 .confetti{position:fixed;width:8px;height:8px;top:0;animation:fall 2s linear forwards;}
 @keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0;}}
 
-/* BIG MESSAGE */
 .big-message{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-family:'Press Start 2P';font-size:1.2rem;color:#7aa7d9;text-align:center;transition:.5s;z-index:999;}
 .big-message.show{transform:translate(-50%,-50%) scale(1);}
+
+.popupSite{position:fixed;width:160px;background:white;border:2px solid #7aa7d9;font-family:'Poppins',sans-serif;box-shadow:0 5px 15px rgba(0,0,0,0.3);z-index:50;animation:popupFloat 8s linear forwards;border-radius:6px;text-align:center;font-size:.75rem;padding:5px;}
+.popupHeader{background:#7aa7d9;color:white;font-weight:600;padding:3px;border-radius:4px 4px 0 0;}
+.popupBody{padding:5px;color:#333;}
+@keyframes popupFloat{0%{transform:translateY(50px) scale(0.8);opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{transform:translateY(-150px) scale(0.9);opacity:0;}}
 
 footer{position:absolute;bottom:10px;left:20px;font-size:.7rem;color:#7aa7d9;}
 </style>
@@ -128,7 +131,6 @@ Happy 38th Birthday 🎂
 </div>
 
 <footer>Made with love 💛</footer>
-
 </div>
 </div>
 
@@ -150,13 +152,28 @@ function typeLine(){if(i<lines.length){terminal.innerHTML+=lines[i]+"<br>";i++;s
 
 setTimeout(()=>{windowEl.classList.add("show");},3500);
 
+const birthdayMessages=["Make a wish! 🌟","We love you Mama Yam 💛","Cake time! 🎂","38 looks amazing on you! ✨","Cheers to more happiness! 🥳","You deserve the best! 💐","Another year of awesomeness! 🎉"];
+
+function createPopup(){
+const pop=document.createElement("div");
+pop.className="popupSite";
+pop.style.left=Math.random()*80+"vw";
+pop.style.top=Math.random()*70+"vh";
+pop.innerHTML=`<div class="popupHeader">Birthday Surprise</div><div class="popupBody">${birthdayMessages[Math.floor(Math.random()*birthdayMessages.length)]}</div>`;
+document.body.appendChild(pop);
+setTimeout(()=>{pop.remove();},8000);
+}
+
+let popupInterval;
+
+function startPopups(){popupInterval=setInterval(createPopup,1500);}
+
 function celebrate(){
 const flame=document.getElementById("flame");
 const hint=document.getElementById("hint");
 flame.classList.add("hidden");
 hint.innerText="YAY!! 🎉";
 
-// confetti
 for(let i=0;i<80;i++){
 const conf=document.createElement("div");
 conf.classList.add("confetti");
@@ -166,10 +183,9 @@ document.body.appendChild(conf);
 setTimeout(()=>conf.remove(),2000);
 }
 
-// show message
-setTimeout(()=>{
-document.getElementById("bigMessage").classList.add("show");
-},300);
+setTimeout(()=>{document.getElementById("bigMessage").classList.add("show");},300);
+
+startPopups();
 }
 </script>
 
