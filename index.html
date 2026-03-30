@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Desktop</title>
+<link rel="icon" type="image/png" href="assets/starsheesh.png">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;height:100vh;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fff7cc,#cde7ff);overflow:hidden;display:flex;justify-content:center;align-items:center;color:#5a5a5a;}
+.boot-screen{position:fixed;inset:0;background:#fff9d6;color:#7aa7d9;font-family:'Press Start 2P',cursive;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;animation:boot 3.5s forwards;}
+.boot-text{font-size:.7rem;margin-bottom:20px;}
+.terminal{font-size:.55rem;line-height:1.4;text-align:left;width:80%;max-width:600px;min-height:120px;}
+@keyframes boot{0%{opacity:1}85%{opacity:1}100%{opacity:0;visibility:hidden}}
+
+.desktop{position:relative;width:100%;height:100%;display:flex;justify-content:center;align-items:center;}
+
+.desktop-window{width:85%;max-width:1100px;height:85vh;background:#fffef5;border:2px solid #a7c7e7;box-shadow:0 0 30px rgba(167,199,231,.6);display:flex;flex-direction:column;position:absolute;opacity:0;transform:scale(.6);transition:all .8s cubic-bezier(.2,.8,.2,1);z-index:10;}
+.desktop-window.show{opacity:1;transform:scale(1);} 
+
+.title-bar{background:linear-gradient(90deg,#ffeaa7,#a7c7e7);color:#4a4a4a;font-family:'Press Start 2P',cursive;font-size:.8rem;padding:12px;display:flex;justify-content:space-between;align-items:center;cursor:move;letter-spacing:2px;}
+
+.window-buttons span{display:inline-block;width:14px;height:14px;margin-left:6px;border-radius:50%;}
+.window-buttons span:nth-child(1){background:#ffadad;}
+.window-buttons span:nth-child(2){background:#ffd6a5;}
+.window-buttons span:nth-child(3){background:#caffbf;}
+
+.window-content{flex:1;display:flex;overflow:hidden;}
+
+.main{flex:1;display:flex;padding:30px;gap:30px;background:rgba(255,255,255,0.6);} 
+
+.left-panel{width:40%;display:flex;flex-direction:column;}
+
+header h1{font-family:'Press Start 2P',cursive;font-size:1rem;color:#7aa7d9;margin-bottom:10px;}
+header p{font-size:.9rem;margin-bottom:20px;opacity:.8;}
+
+.message-box{background:#fffef5;border:1px solid #a7c7e7;box-shadow:0 0 15px rgba(167,199,231,.4);padding:20px;}
+.message-box h2{font-family:'Press Start 2P',cursive;font-size:.75rem;color:#7aa7d9;margin-bottom:10px;}
+
+.right-panel{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+
+.cake{position:relative;animation:float 3s ease-in-out infinite;cursor:pointer;}
+.icing{position:absolute;width:100%;height:10px;background:white;border-radius:10px;top:-5px;}
+.layer{border-radius:12px;margin:auto;position:relative;}
+.bottom{width:180px;height:55px;background:#ffd6a5;}
+.middle{width:140px;height:50px;background:#fdffb6;position:absolute;top:-45px;left:20px;}
+.top{width:110px;height:45px;background:#cde7ff;position:absolute;top:-85px;left:35px;}
+.sprinkle{position:absolute;width:6px;height:6px;border-radius:50%;}
+.candle{width:8px;height:35px;background:#fff;position:absolute;top:-120px;left:50%;transform:translateX(-50%);} 
+.flame{width:12px;height:12px;background:gold;border-radius:50%;position:absolute;top:-135px;left:50%;transform:translateX(-50%);animation:flicker .6s infinite;}
+
+@keyframes flicker{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.3);} }
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);} }
+
+.hidden{display:none;}
+.hint{margin-top:10px;font-size:.8rem;}
+
+/* CONFETTI */
+.confetti{position:fixed;width:8px;height:8px;top:0;animation:fall 2s linear forwards;}
+@keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+/* BIG MESSAGE */
+.big-message{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-family:'Press Start 2P';font-size:1.2rem;color:#7aa7d9;text-align:center;transition:.5s;z-index:999;}
+.big-message.show{transform:translate(-50%,-50%) scale(1);}
+
+footer{position:absolute;bottom:10px;left:20px;font-size:.7rem;color:#7aa7d9;}
+</style>
+</head>
+<body>
+
+<div class="boot-screen">
+<div class="boot-text">Initializing Birthday Surprise...</div>
+<div class="terminal" id="terminal"></div>
+</div>
+
+<div class="desktop">
+<div class="desktop-window" id="window">
+<div class="title-bar" id="dragBar">
+Happy 38th Birthday 🎂
+<div class="window-buttons"><span></span><span></span><span></span></div>
+</div>
+
+<div class="window-content">
+<div class="main">
+
+<div class="left-panel">
+<header>
+<h1>Happy Birthday, Mama Yam! </h1>
+<p>congrats on surviving 38 years here on earth</p>
+</header>
+
+<div class="message-box">
+<h2>💌 Message</h2>
+<p>late bday message. thank u for everything mama-- thank u for being there for mama and for us.
+    enjoy ur 38th birthday, we looove you!
+</p>
+</div>
+</div>
+
+<div class="right-panel">
+<div class="cake" onclick="celebrate()">
+
+<div class="layer bottom">
+<div class="icing"></div>
+<div class="sprinkle" style="top:10px;left:20px;background:#ffadad"></div>
+<div class="sprinkle" style="top:20px;left:80px;background:#caffbf"></div>
+<div class="sprinkle" style="top:15px;left:130px;background:#a0c4ff"></div>
+</div>
+
+<div class="layer middle">
+<div class="icing"></div>
+<div class="sprinkle" style="top:10px;left:30px;background:#ffd6a5"></div>
+<div class="sprinkle" style="top:20px;left:70px;background:#ffadad"></div>
+</div>
+
+<div class="layer top">
+<div class="icing"></div>
+<div class="sprinkle" style="top:10px;left:20px;background:#caffbf"></div>
+</div>
+
+<div class="candle"></div>
+<div class="flame" id="flame"></div>
+</div>
+
+<div class="hint" id="hint">click the cake to blow the candle 🎂💨</div>
+</div>
+
+</div>
+</div>
+
+<footer>Made with love 💛</footer>
+
+</div>
+</div>
+
+<div class="big-message" id="bigMessage">WE LOVE YOU MAMA YAM 💛</div>
+
+<script>
+const windowEl=document.getElementById("window");
+const dragBar=document.getElementById("dragBar");
+const terminal=document.getElementById("terminal");
+let offsetX=0,offsetY=0,isDown=false;
+
+dragBar.addEventListener("mousedown",e=>{isDown=true;offsetX=e.clientX-windowEl.offsetLeft;offsetY=e.clientY-windowEl.offsetTop;});
+document.addEventListener("mouseup",()=>isDown=false);
+document.addEventListener("mousemove",e=>{if(!isDown)return;windowEl.style.left=e.clientX-offsetX+"px";windowEl.style.top=e.clientY-offsetY+"px";windowEl.style.position="absolute";});
+
+const lines=["Booting birthday system...","Loading surprises...","Preparing happiness...","Decorating with love...","Ready! 🎂"];
+let i=0;
+function typeLine(){if(i<lines.length){terminal.innerHTML+=lines[i]+"<br>";i++;setTimeout(typeLine,400);}}typeLine();
+
+setTimeout(()=>{windowEl.classList.add("show");},3500);
+
+function celebrate(){
+const flame=document.getElementById("flame");
+const hint=document.getElementById("hint");
+flame.classList.add("hidden");
+hint.innerText="YAY!! 🎉";
+
+// confetti
+for(let i=0;i<80;i++){
+const conf=document.createElement("div");
+conf.classList.add("confetti");
+conf.style.left=Math.random()*window.innerWidth+"px";
+conf.style.background=["#ffadad","#ffd6a5","#fdffb6","#caffbf","#a0c4ff"][Math.floor(Math.random()*5)];
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),2000);
+}
+
+// show message
+setTimeout(()=>{
+document.getElementById("bigMessage").classList.add("show");
+},300);
+}
+</script>
+
+</body>
+</html>
